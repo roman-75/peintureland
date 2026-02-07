@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - PEINTURE LAND</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="background-pattern.css">
+</head>
+<body>
+    <!-- Background patterns -->
+    <div class="paint-splatter-bg"></div>
+    <div class="floating-paint-dots"></div>
+    
+    <!-- Header -->
+    <header class="header animate-fade-in-down">
+        <div class="container">
+            <div class="logo-container">
+                <img src="logo.png" alt="PEINTURE LAND Logo" class="logo">
+                <h1>PEINTURE LAND</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="cart.html" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i> Cart 
+                    <span class="cart-count">0</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section animate-fade-in">
+        <div class="container">
+            <div class="checkout-container">
+                <!-- Checkout Steps -->
+                <div class="checkout-steps animate-fade-in-up">
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <div class="step-text">Cart</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step active">
+                        <div class="step-number">2</div>
+                        <div class="step-text">Details</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-text">Order</div>
+                    </div>
+                </div>
+                
+                <h2 class="animate-fade-in-up">Complete Your Order</h2>
+                <p class="checkout-subtitle animate-fade-in-up" style="animation-delay: 0.2s">
+                    Fill in your details and proceed to WhatsApp for order confirmation
+                </p>
+                
+                <!-- Form with staggered animations -->
+                <form class="checkout-form stagger-animation">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Full Name *</label>
+                        <input type="text" id="name" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> Phone Number *</label>
+                        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email (optional)">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address"><i class="fas fa-map-marker-alt"></i> Delivery Address *</label>
+                        <textarea id="address" rows="3" placeholder="Enter complete delivery address" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes"><i class="fas fa-edit"></i> Additional Notes</label>
+                        <textarea id="notes" rows="3" placeholder="Any special instructions or notes..."></textarea>
+                    </div>
+                    
+                    <!-- Order Summary -->
+                    <div class="order-summary animate-fade-in-up">
+                        <h3>Order Summary</h3>
+                        <div class="summary-items" id="orderItems">
+                            <!-- Order items will be loaded here -->
+                        </div>
+                        <div class="summary-total">
+                            <span>Total Items:</span>
+                            <span id="orderTotalItems">0</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <a href="cart.html" class="btn btn-back animate-fade-in-left">
+                            <i class="fas fa-arrow-left"></i> Back to Cart
+                        </a>
+                        <button class="btn btn-whatsapp animate-button-pulse" id="whatsappCheckout" type="button">
+                            <i class="fab fa-whatsapp"></i> Send Order via WhatsApp
+                        </button>
+                    </div>
+                    
+                    <div class="checkout-info">
+                        <h4><i class="fas fa-info-circle"></i> How it works:</h4>
+                        <p>1. Fill in your details above</p>
+                        <p>2. Click "Send Order via WhatsApp"</p>
+                        <p>3. Your order summary will open in WhatsApp</p>
+                        <p>4. Send the message to our sales team</p>
+                        <p>5. We'll contact you to confirm your order</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - UPDATED with styled address -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="logo.png" alt="PEINTURE LAND" class="footer-logo-img">
+                        <h3>PEINTURE LAND</h3>
+                    </div>
+                    <p class="footer-tagline">Professional Paint & Coating Solutions</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h4><i class="fas fa-map-marker-alt"></i> Our Location</h4>
+                    <div class="footer-address">
+                        <div class="address-line">
+                            <i class="fas fa-building"></i>
+                            <span>39 Boulevard De La Muette</span>
+                        </div>
+                        <div class="address-line">
+                            <i class="fas fa-map-pin"></i>
+                            <span>95140 Garges-Les-Gonesse</span>
+                        </div>
+                        <div class="address-line">
+                            <i class="fas fa-flag"></i>
+                            <span>France</span>
+                        </div>
+                        <a href="https://maps.google.com/?q=39+Boulevard+De+La+Muette,95140+Garges-Les-Gonesse,France" 
+                           class="map-link" 
+                           target="_blank" 
+                           rel="noopener noreferrer">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4><i class="fas fa-phone"></i> Contact Us</h4>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-phone"></i> 06.95.22.59.60</p>
+                        <p><i class="fas fa-phone"></i> 07.86.02.96.89</p>
+                        <p><i class="fas fa-envelope"></i> sarlpeintureland@gmail.com</p>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4><i class="fas fa-clock"></i> Business Hours</h4>
+                    <div class="footer-hours">
+                        <p><strong>Monday - Friday:</strong> 6:00 AM - 6:00 PM</p>
+                        <p><strong>Saturday:</strong> 9:00 AM - 1:00 PM</p>
+                        <p><strong>Sunday:</strong> Closed</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 PEINTURE LAND. All rights reserved.</p>
+                <p class="footer-legal">Professional Paint Suppliers | SIRET: 931 329 395 00012</p>
+            </div>
+        </div>
+    </footer>
+
+    
+<script src="js/libs/gsap/gsap.min.js"></script>
+<script src="js/libs/gsap/ScrollTrigger.min.js"></script>
+<script src="js/paint-loader-enhanced.js"></script>
+<script src="js/gsap-animations.js"></script>
+<script src="logo-loader.js"></script>
+<script src="paint-mixer.js"></script>
+<script src="supabase-client.js"></script>
+<script src="cart-manager.js"></script>
+<script src="script.js"></script>
+
+    <script>
+        // Checkout page specific JavaScript - UPDATED WITH COLOR SUPPORT
+        document.addEventListener('DOMContentLoaded', function() {
+            // Redirect to cart if cart is empty (block direct checkout access)
+            const currentCart = (window.cartManager && typeof window.cartManager.getCartItems === 'function') ?
+                window.cartManager.getCartItems() : (JSON.parse(localStorage.getItem('peintureLandCart')) || []);
+            if (!currentCart || currentCart.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            initializeAnimations();
+            loadOrderSummary();
+            updateCartCount();
+            
+            // WhatsApp checkout button
+            const waBtn = document.getElementById('whatsappCheckout');
+            if (waBtn) {
+                waBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    processWhatsAppOrder();
+                });
+            }
+            
+            // Form validation on submit
+            const checkoutForm = document.querySelector('.checkout-form');
+            if (checkoutForm) {
+                checkoutForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    processWhatsAppOrder();
+                });
+            }
+            
+            // Add input focus animations
+            setupFormAnimations();
+        });
+        
+        function initializeAnimations() {
+            // Animate checkout steps
+            const steps = document.querySelectorAll('.step');
+            steps.forEach((step, index) => {
+                step.style.animationDelay = `${index * 0.2}s`;
+                step.classList.add('animate-fade-in-up');
+            });
+            
+            // Animate form groups with staggered delay
+            const formGroups = document.querySelectorAll('.form-group');
+            formGroups.forEach((group, index) => {
+                group.style.animationDelay = `${index * 0.1}s`;
+            });
+        }
+        
+        function setupFormAnimations() {
+            const inputs = document.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                // Add focus effect
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('input-focused');
+                    this.classList.add('animate-input-focus');
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.parentElement.classList.remove('input-focused');
+                    this.classList.remove('animate-input-focus');
+                });
+                
+                // Add validation animation
+                input.addEventListener('invalid', function(e) {
+                    e.preventDefault();
+                    this.classList.add('animate-shake');
+                    setTimeout(() => {
+                        this.classList.remove('animate-shake');
+                    }, 500);
+                });
+            });
+        }
+        
+        function loadOrderSummary() {
+            const cart = (window.cartManager && typeof window.cartManager.getCartItems === 'function') ?
+                window.cartManager.getCartItems() : (JSON.parse(localStorage.getItem('peintureLandCart')) || []);
+            const orderItemsDiv = document.getElementById('orderItems');
+            
+            if (!cart || cart.length === 0) {
+                orderItemsDiv.innerHTML = '<p class="empty-order animate-fade-in">Your cart is empty</p>';
+                document.getElementById('orderTotalItems').textContent = '0';
+                return;
+            }
+
+            orderItemsDiv.innerHTML = '';
+            let totalItems = 0;
+
+            cart.forEach((item, index) => {
+                const qty = parseInt(item.quantity) || 1;
+                totalItems += qty;
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'order-item animate-fade-in-up';
+                itemDiv.style.animationDelay = `${index * 0.1}s`;
+
+                itemDiv.innerHTML = `
+                    <span class="item-name">${item.name} × ${qty}</span>
+                    ${item.shade ? `<span class="item-color">Color: ${item.shade.code}</span>` : ''}
+                `;
+                orderItemsDiv.appendChild(itemDiv);
+            });
+
+            // Update total items
+            document.getElementById('orderTotalItems').textContent = totalItems;
+        }
+
+
+        
+        function processWhatsAppOrder() {
+            console.log('Starting WhatsApp order process...');
+            
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const notes = document.getElementById('notes').value.trim();
+            
+            console.log('Form values:', { name, phone, email, address, notes });
+            
+            // Get cart items
+            const cart = window.cartManager.getCartItems();
+            console.log('Cart items:', cart);
+            
+            // Validation
+            const errors = [];
+            
+            if (!name) errors.push("Name is required");
+            if (!phone) errors.push("Phone number is required");
+            if (!address) errors.push("Delivery address is required");
+            if (cart.length === 0) errors.push("Cart is empty");
+            
+            if (errors.length > 0) {
+                console.error('Validation errors:', errors);
+                showNotification(errors[0], 'error');
+                
+                // Shake required fields
+                if (!name) document.getElementById('name').classList.add('animate-shake');
+                if (!phone) document.getElementById('phone').classList.add('animate-shake');
+                if (!address) document.getElementById('address').classList.add('animate-shake');
+                
+                setTimeout(() => {
+                    document.getElementById('name').classList.remove('animate-shake');
+                    document.getElementById('phone').classList.remove('animate-shake');
+                    document.getElementById('address').classList.remove('animate-shake');
+                }, 500);
+                
+                return;
+            }
+            
+            // Build order message - UPDATED WITH COLOR INFORMATION
+            let message = "PEINTURE LAND - NEW ORDER\n\n";
+            message += "Order Summary:\n";
+            message += "--------------\n";
+            
+            let totalItems = 0;
+            cart.forEach((item, index) => {
+                const quantity = item.quantity || 1;
+                totalItems += quantity;
+                message += `${quantity}x ${item.name}`;
+                if (item.shade) {
+                    message += ` (Color: ${item.shade.code} - ${item.shade.name})`;
+                }
+                message += `\n`;
+                if (item.description) {
+                    message += `  ${item.description.substring(0, 100)}${item.description.length > 100 ? '...' : ''}\n`;
+                }
+            });
+            
+            message += `\nTotal Items: ${totalItems}\n\n`;
+            message += "Customer Details:\n";
+            message += "-----------------\n";
+            message += `Name: ${name}\n`;
+            message += `Phone: ${phone}\n`;
+            if (email) message += `Email: ${email}\n`;
+            message += `Address: ${address}\n`;
+            if (notes) message += `Notes: ${notes}\n\n`;
+            
+            message += "Business Details:\n";
+            message += "-----------------\n";
+            message += "PEINTURE LAND\n";
+            message += "39 Boulevard De La Muette\n";
+            message += "95140 Garges-Les-Gonesse, France\n";
+            message += "Phone: 06.95.22.59.60\n";
+            message += "Email: sarlpeintureland@gmail.com\n\n";
+            
+            message += `Order Time: ${new Date().toLocaleString()}\n\n`;
+            message += "Please confirm this order. Thank you!";
+            
+            console.log('Order message created');
+            
+            // Show modal with options
+            showWhatsAppOptionsModal(message, phone);
+        }
+
+        // Function to show modal with options
+        function showWhatsAppOptionsModal(message, phone) {
+            // Clean phone number (remove any non-digit characters and add country code)
+            const cleanPhone = phone.replace(/\D/g, '');
+            // If phone doesn't start with country code, add France code
+            const formattedPhone = cleanPhone.startsWith('33') ? cleanPhone : 
+                                 cleanPhone.startsWith('0') ? '33' + cleanPhone.substring(1) : 
+                                 cleanPhone;
+            
+            const encodedMessage = encodeURIComponent(message);
+            const businessPhone = "33695225960"; // PEINTURE LAND WhatsApp number
+            
+            // Create WhatsApp URLs
+            const whatsappWebURL = `https://web.whatsapp.com/send?phone=${businessPhone}&text=${encodedMessage}`;
+            const whatsappDirectURL = `https://wa.me/${businessPhone}?text=${encodedMessage}`;
+            
+            // Create modal HTML - Fixed syntax errors
+            const modalHTML = `
+                <div class="whatsapp-modal-overlay">
+                    <div class="whatsapp-modal-container animate-fade-in-scale">
+                        <div class="modal-header">
+                            <h3><i class="fab fa-whatsapp"></i> Send Order via WhatsApp</h3>
+                            <button class="modal-close" onclick="closeModal()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="modal-body">
+                            <p class="modal-description">
+                                Choose how you'd like to send your order to PEINTURE LAND:
+                            </p>
+                            
+                            <div class="whatsapp-options">
+                                <!-- Option 1: Open WhatsApp Web -->
+                                <div class="option-card">
+                                    <div class="option-icon">
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </div>
+                                    <div class="option-content">
+                                        <h4>Open in WhatsApp Web</h4>
+                                        <p>Opens WhatsApp Web in a new tab. Recommended for desktop users.</p>
+                                        <button class="btn-option btn-whatsapp-web" data-url="${whatsappWebURL}">
+                                            <i class="fab fa-whatsapp"></i> Open WhatsApp Web
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Option 2: Open WhatsApp Direct -->
+                                <div class="option-card">
+                                    <div class="option-icon">
+                                        <i class="fas fa-mobile-alt"></i>
+                                    </div>
+                                    <div class="option-content">
+                                        <h4>Open in WhatsApp (Mobile)</h4>
+                                        <p>Opens WhatsApp app directly. May close the tab after sending.</p>
+                                        <button class="btn-option btn-whatsapp-direct" data-url="${whatsappDirectURL}">
+                                            <i class="fab fa-whatsapp"></i> Open WhatsApp
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Option 3: Copy Message -->
+                                <div class="option-card">
+                                    <div class="option-icon">
+                                        <i class="fas fa-copy"></i>
+                                    </div>
+                                    <div class="option-content">
+                                        <h4>Copy Message Manually</h4>
+                                        <p>Copy the order message and paste it in WhatsApp yourself.</p>
+                                        <div class="message-preview">
+                                            <textarea id="orderMessagePreview" readonly rows="4">${message.replace(/`/g, "'")}</textarea>
+                                        </div>
+                                        <div class="copy-actions">
+                                            <button class="btn-option btn-copy" onclick="copyOrderMessage()">
+                                                <i class="fas fa-copy"></i> Copy Message
+                                            </button>
+                                            <span class="copy-status" id="copyStatus"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="modal-footer">
+                                <p class="footer-note">
+                                    <i class="fas fa-info-circle"></i>
+                                    WhatsApp Web works best on desktop. For mobile, choose "Open in WhatsApp" or copy the message.
+                                </p>
+                                <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Remove any existing modal
+            const existingModal = document.querySelector('.whatsapp-modal-overlay');
+            if (existingModal) {
+                existingModal.remove();
+            }
+            
+            // Add modal to page
+            const modalContainer = document.createElement('div');
+            modalContainer.innerHTML = modalHTML;
+            document.body.appendChild(modalContainer.firstElementChild);
+            
+            // Prevent scrolling on body when modal is open
+            document.body.style.overflow = 'hidden';
+            
+            // Store message in localStorage for backup
+            localStorage.setItem('peintureLandOrderMessage', message);
+            localStorage.setItem('peintureLandOrderPhone', businessPhone);
+            
+            // Add event listeners to buttons
+            setTimeout(() => {
+                const whatsappWebBtn = document.querySelector('.btn-whatsapp-web');
+                const whatsappDirectBtn = document.querySelector('.btn-whatsapp-direct');
+                
+                if (whatsappWebBtn) {
+                    whatsappWebBtn.addEventListener('click', function() {
+                        const url = this.getAttribute('data-url');
+                        openWhatsAppWeb(url);
+                    });
+                }
+                
+                if (whatsappDirectBtn) {
+                    whatsappDirectBtn.addEventListener('click', function() {
+                        const url = this.getAttribute('data-url');
+                        openWhatsAppDirect(url);
+                    });
+                }
+            }, 100);
+        }
+
+        // Function to open WhatsApp Web
+        function openWhatsAppWeb(url) {
+            console.log('Opening WhatsApp Web:', url);
+            window.open(url, '_blank', 'noopener,noreferrer');
+            showNotification('Opening WhatsApp Web in a new tab...', 'success');
+            
+            // Ask about clearing cart after 2 seconds
+            setTimeout(() => {
+                if (confirm('Order sent to WhatsApp! Would you like to clear your cart?')) {
+                    window.cartManager.clearCart();
+                    closeModal();
+                    showNotification('Cart cleared successfully!', 'success');
+                }
+            }, 2000);
+        }
+
+        // Function to open WhatsApp directly
+        function openWhatsAppDirect(url) {
+            console.log('Opening WhatsApp Direct:', url);
+            window.open(url, '_blank', 'noopener,noreferrer');
+            showNotification('Opening WhatsApp...', 'success');
+            
+            // Show warning about tab closing
+            setTimeout(() => {
+                showNotification('Note: WhatsApp may close this tab after sending the message.', 'info');
+            }, 1000);
+            
+            // Ask about clearing cart after 2 seconds
+            setTimeout(() => {
+                if (confirm('Order sent to WhatsApp! Would you like to clear your cart?')) {
+                    window.cartManager.clearCart();
+                    closeModal();
+                    showNotification('Cart cleared successfully!', 'success');
+                }
+            }, 2000);
+        }
+
+        // Function to copy order message to clipboard
+        function copyOrderMessage() {
+            const message = localStorage.getItem('peintureLandOrderMessage') || '';
+            const phone = localStorage.getItem('peintureLandOrderPhone') || '33695225960';
+            
+            if (!message) {
+                showNotification('No order message found. Please try again.', 'error');
+                return;
+            }
+            
+            // Copy to clipboard using modern API
+            navigator.clipboard.writeText(message).then(() => {
+                const copyStatus = document.getElementById('copyStatus');
+                const copyBtn = document.querySelector('.btn-copy');
+                
+                // Show success animation
+                if (copyStatus) {
+                    copyStatus.textContent = '✓ Copied!';
+                    copyStatus.style.color = '#25D366';
+                }
+                if (copyBtn) {
+                    copyBtn.classList.add('copied');
+                    copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                }
+                
+                showNotification('Order message copied to clipboard!', 'success');
+                
+                // Reset button after 3 seconds
+                setTimeout(() => {
+                    if (copyStatus) copyStatus.textContent = '';
+                    if (copyBtn) {
+                        copyBtn.classList.remove('copied');
+                        copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy Message';
+                    }
+                }, 3000);
+                
+                // Ask about opening WhatsApp immediately
+                setTimeout(() => {
+                    if (confirm('Message copied! Do you want to open WhatsApp to send it?')) {
+                        const whatsappURL = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+                        window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+                    }
+                }, 500);
+                
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                showNotification('Failed to copy. Please select and copy the text manually.', 'error');
+            });
+        }
+
+        // Function to close modal
+        function closeModal() {
+            const modal = document.querySelector('.whatsapp-modal-overlay');
+            if (modal) {
+                modal.classList.add('closing');
+                setTimeout(() => {
+                    modal.remove();
+                    document.body.style.overflow = 'auto';
+                }, 300);
+            }
+        }
+
+        // Backup WhatsApp function (simple direct approach)
+        function sendWhatsAppDirectBackup() {
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            
+            if (!name || !phone || !address) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Simple direct WhatsApp URL
+            const message = `Hello PEINTURE LAND, I'd like to place an order. Name: ${name}, Phone: ${phone}, Address: ${address}`;
+            const whatsappURL = `https://wa.me/33695225960?text=${encodeURIComponent(message)}`;
+            
+            // Open in new tab
+            window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+        }
+        
+        // Add notification function
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)' : 'linear-gradient(135deg, #ff4757 0%, #ff3838 100%)'};
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+                z-index: 10000;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-weight: 600;
+                animation: slideIn 0.3s ease, fadeOut 0.3s ease 3.7s forwards;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 4 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 4000);
+        }
+        
+        function updateCartCount() {
+            const cartCount = window.cartManager.getTotalItems();
+            const cartCountElement = document.querySelector('.cart-count');
+            cartCountElement.textContent = cartCount;
+            
+            // Animate cart count update
+            cartCountElement.classList.add('animate-pulse');
+            setTimeout(() => {
+                cartCountElement.classList.remove('animate-pulse');
+            }, 300);
+        }
+
+        // Close modal when clicking outside
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('whatsapp-modal-overlay')) {
+                closeModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+
+    <style>
+.item-price {
+    color: #4facfe;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.item-subtotal {
+    color: #25D366;
+    font-weight: 600;
+    margin-left: auto;
+}
+
+
+
+
+        /* Checkout page specific styles */
+        .checkout-section {
+            padding: 40px 0;
+            min-height: 70vh;
+        }
+        
+        .checkout-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .checkout-steps {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 1;
+            transform: translateY(20px);
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ddd;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active .step-number {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.3);
+        }
+        
+        .step-text {
+            font-size: 0.9rem;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active .step-text {
+            color: #4facfe;
+            font-weight: 600;
+        }
+        
+        .step-line {
+            width: 100px;
+            height: 3px;
+            background: #ddd;
+            margin: 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .step-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            animation: lineFill 1.5s ease-in-out forwards;
+        }
+        
+        @keyframes lineFill {
+            to {
+                left: 0;
+            }
+        }
+        
+        .checkout-container h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #00f2fe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .checkout-subtitle {
+            text-align: center;
+            color: #464646;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            opacity: 1;
+            transform: translateY(20px);
+        }
+        
+        .checkout-form {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            opacity: 1;
+            transform: translateY(20px);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3436;
+            font-size: 1.1rem;
+        }
+        
+        .form-group label i {
+            margin-right: 10px;
+            color: #4facfe;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group.input-focused label {
+            color: #4facfe;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.2);
+        }
+        
+        .order-summary {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            opacity: 1;
+            transform: translateY(20px);
+        }
+        
+        .order-summary h3 {
+            margin-bottom: 20px;
+            color: #2d3436;
+            font-size: 1.5rem;
+        }
+        
+        .summary-items {
+            margin-bottom: 20px;
+        }
+        
+        .order-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 1;
+            transform: translateY(10px);
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-name {
+            color: #636e72;
+            flex: 1;
+        }
+        
+        /* NEW: Color info in order summary */
+        .item-color {
+            color: #4facfe;
+            font-size: 0.85rem;
+            padding: 3px 8px;
+            background: rgba(79, 172, 254, 0.1);
+            border-radius: 4px;
+            margin-left: 10px;
+        }
+        
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2d3436;
+            border-top: 2px solid #ddd;
+            transition: all 0.3s ease;
+        }
+        
+        .checkout-info {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            opacity: 1;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease 1s forwards;
+        }
+        
+        .checkout-info h4 {
+            color: #1976d2;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checkout-info p {
+            margin-bottom: 8px;
+            color: #455a64;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .checkout-info p::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #1976d2;
+        }
+        
+        .empty-order {
+            text-align: center;
+            color: #999;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        /* Animation for input focus */
+        .animate-input-focus {
+            animation: inputFocus 0.3s ease;
+        }
+        
+        @keyframes inputFocus {
+            0% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0.2); }
+            50% { box-shadow: 0 0 0 10px rgba(79, 172, 254, 0.1); }
+            100% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0.2); }
+        }
+        
+        /* === ENHANCED BUTTON STYLES === */
+        .btn-back, .btn-whatsapp {
+            position: relative;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            overflow: hidden;
+            z-index: 1;
+            min-height: 56px;
+        }
+
+        /* Back to Cart Button */
+        .btn-back {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            opacity: 1;
+            transform: translateX(0px);
+        }
+
+        .btn-back:hover {
+            transform: translateX(-8px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.6);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .btn-back:active {
+            transform: translateX(-4px) scale(0.98);
+        }
+
+        /* WhatsApp Button */
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            animation: pulseGlow 2s ease-in-out infinite;
+            opacity: 1;
+            transform: translateY(0px);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.6);
+            background: linear-gradient(135deg, #128C7E 0%, #25D366 100%);
+            animation: none;
+        }
+
+        .btn-whatsapp:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        /* Button Icons */
+        .btn-back i, .btn-whatsapp i {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-back:hover i {
+            transform: translateX(-3px);
+        }
+
+        .btn-whatsapp:hover i {
+            transform: scale(1.2);
+        }
+
+        /* Ripple Effect */
+        .btn-back::after, .btn-whatsapp::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.6);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+            z-index: -1;
+        }
+
+        .btn-back:focus:not(:active)::after,
+        .btn-whatsapp:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(40, 40);
+                opacity: 0;
+            }
+        }
+
+        /* Button Loading State */
+        .btn-whatsapp.loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .btn-whatsapp.loading::before {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: buttonSpin 1s linear infinite;
+        }
+
+        @keyframes buttonSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Pulse Glow Animation */
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6), 
+                            0 0 15px rgba(37, 211, 102, 0.4);
+            }
+        }
+
+        /* Button Success Animation */
+        .btn-whatsapp.success {
+            animation: buttonSuccess 0.8s ease;
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+        }
+
+        @keyframes buttonSuccess {
+            0% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.15);
+                background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            }
+            50% {
+                transform: scale(0.95);
+            }
+            75% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Form Actions Layout */
+        .form-actions {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .form-actions .btn-back {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .form-actions .btn-whatsapp {
+            flex: 2;
+            min-width: 200px;
+        }
+
+        /* Notification Animations */
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .checkout-steps {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .step-line {
+                width: 3px;
+                height: 50px;
+                margin: 10px 0;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .btn-back, .btn-whatsapp {
+                width: 100%;
+            }
+            
+            .checkout-container h2 {
+                font-size: 2rem;
+            }
+            
+            .form-actions .btn-back,
+            .form-actions .btn-whatsapp {
+                width: 100%;
+            }
+            
+            .btn-back, .btn-whatsapp {
+                padding: 14px 24px;
+                font-size: 0.95rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .checkout-form {
+                padding: 20px;
+            }
+            
+            .checkout-container h2 {
+                font-size: 1.8rem;
+            }
+            
+            .btn-back, .btn-whatsapp {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Footer Address Styles */
+        .footer-address {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .address-line {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .address-line:last-child {
+            border-bottom: none;
+        }
+
+        .address-line:hover {
+            transform: translateX(5px);
+            border-bottom-color: rgba(79, 172, 254, 0.5);
+        }
+
+        .address-line i {
+            color: #4facfe;
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+            margin-top: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .address-line:hover i {
+            transform: scale(1.2);
+            color: #00f2fe;
+        }
+
+        .address-line span {
+            color: #ffffff;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+        }
+
+        .map-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(79, 172, 254, 0.5);
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+        }
+
+        .map-link i {
+            font-size: 1rem;
+        }
+
+        /* Footer general styles for consistency */
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4facfe, #00f2fe, #f093fb, #f5576c);
+            background-size: 300% 100%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        .footer-column h4 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-column h4 i {
+            color: #4facfe;
+        }
+
+        .footer-contact p,
+        .footer-hours p {
+            color: #b0b0b0;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-contact i,
+        .footer-hours i {
+            color: #4facfe;
+            width: 20px;
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .footer-legal {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* WhatsApp Modal Styles */
+        .whatsapp-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .whatsapp-modal-overlay.closing {
+            animation: fadeOut 0.3s ease forwards;
+        }
+
+        .whatsapp-modal-container {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: modalSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header h3 {
+            color: white;
+            font-size: 1.8rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-header h3 i {
+            color: #25D366;
+            font-size: 1.5rem;
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-description {
+            color: #b0b0b0;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .whatsapp-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .option-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .option-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(79, 172, 254, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .option-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .option-icon i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .option-content {
+            flex: 1;
+        }
+
+        .option-content h4 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .option-content p {
+            color: #b0b0b0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .btn-option {
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            margin-top: auto;
+        }
+
+        .btn-whatsapp-web {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+        }
+
+        .btn-whatsapp-direct {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .btn-copy {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-option:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-option.copied {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            animation: copiedPulse 0.5s ease;
+        }
+
+        @keyframes copiedPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .message-preview {
+            margin: 15px 0;
+        }
+
+        #orderMessagePreview {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            resize: vertical;
+            min-height: 100px;
+            max-height: 200px;
+        }
+
+        #orderMessagePreview:focus {
+            outline: none;
+            border-color: #4facfe;
+        }
+
+        .copy-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .copy-status {
+            color: #25D366;
+            font-weight: 600;
+            font-size: 0.9rem;
+            opacity: 0;
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        .modal-footer {
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .footer-note {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .footer-note i {
+            color: #4facfe;
+        }
+
+        .btn-cancel {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* Animation for modal */
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .animate-fade-in-scale {
+            animation: fadeInScale 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .whatsapp-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .whatsapp-modal-container {
+                max-height: 95vh;
+                margin: 10px;
+            }
+            
+            .modal-header h3 {
+                font-size: 1.5rem;
+            }
+            
+            .option-card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .whatsapp-modal-container {
+                padding: 10px;
+            }
+            
+            .modal-header {
+                padding: 20px;
+            }
+            
+            .modal-body {
+                padding: 20px;
+            }
+            
+            .modal-header h3 {
+                font-size: 1.3rem;
+            }
+            
+            .option-icon {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .option-icon i {
+                font-size: 1.5rem;
+            }
+            
+            .option-content h4 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</body>
+</html>
