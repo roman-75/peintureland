@@ -80,7 +80,7 @@
                 <a href="#materials-section" class="btn-hero btn-hero-secondary">
                     <span class="btn-text">View Materials</span>
                     <span class="btn-icon">↑</span>
-                </a>
+                </a>              
             </div>
         </div>
         
@@ -115,38 +115,6 @@
             </div>
         </div>
     </section>
-    
-    <!-- Materials Section -->
-    <section class="materials-section" id="materials-section">
-        <div class="container">
-
-            <!-- Top Divider -->
-            <div class="materials-divider">
-                <div class="divider-line"></div>
-                <div class="divider-dot"></div>
-                <div class="divider-line"></div>
-            </div>
-
-            <!-- Title -->
-            <div class="section-title-wrapper">
-                <h2 class="animate-fade-in-up">MATERIALS</h2>
-            </div>
-
-            <!-- Bottom Divider -->
-            <div class="materials-divider">
-                <div class="divider-line"></div>
-                <div class="divider-dot"></div>
-                <div class="divider-line"></div>
-            </div>
-
-            <!-- Materials Rows -->
-            <div id="materialsGrid" class="materials-rows-container">
-                Loading materials...
-            </div>
-
-        </div>
-    </section>
-
 
     <!-- Footer -->
     <footer class="footer">
@@ -263,8 +231,7 @@
 
 
     /* ===== DIVIDERS : BASE (≤360px) ===== */
-    .brands-divider,
-    .materials-divider {
+    .brands-divider {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -277,12 +244,8 @@
         width: 230px;
     }
 
-    .materials-divider {
-        width: 300px;
-    }
 
-    .brands-divider .divider-line,
-    .materials-divider .divider-line {
+    .brands-divider .divider-line {
         flex: 1;
         height: 4px;
         margin: 0 auto;
@@ -292,12 +255,8 @@
         background: linear-gradient(90deg, transparent, #00E0FF, transparent);
     }
 
-    .materials-divider .divider-line {
-        background: linear-gradient(90deg, transparent, #ff0000, transparent);
-    }
 
-    .brands-divider .divider-dot,
-    .materials-divider .divider-dot {
+    .brands-divider .divider-dot {
         width: 9px;
         height: 9px;
         border-radius: 100%;
@@ -307,14 +266,11 @@
         background-color: #00E0FF;
     }
 
-    .materials-divider .divider-dot {
-        background-color: #ff0000;
-    }
+
 
 
 @media screen and (max-width: 360px) {
-    .brands-divider,
-    .materials-divider {
+    .brands-divider {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -327,12 +283,7 @@
         width: 140px;
     }
 
-    .materials-divider {
-        width: 180px;
-    }
-
-    .brands-divider .divider-line,
-    .materials-divider .divider-line {
+    .brands-divider .divider-line {
         flex: 1;
         height: 3px;
         margin: 0 auto;
@@ -342,12 +293,9 @@
         background: linear-gradient(90deg, transparent, #00E0FF, transparent);
     }
 
-    .materials-divider .divider-line {
-        background: linear-gradient(90deg, transparent, #ff0000, transparent);
-    }
 
-    .brands-divider .divider-dot,
-    .materials-divider .divider-dot {
+
+    .brands-divider .divider-dot {
         width: 9px;
         height: 9px;
         border-radius: 100%;
@@ -357,9 +305,6 @@
         background-color: #00E0FF;
     }
 
-    .materials-divider .divider-dot {
-        background-color: #ff0000;
-    }
 }
         /* Footer Address Styles */
         .footer-address {

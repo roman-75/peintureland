@@ -372,3 +372,5 @@ document.addEventListener('DOMContentLoaded', () => {
     // Export for manual control if needed
     window.materialCardsCarousel = materialCardsCarousel;
 });
+
+
